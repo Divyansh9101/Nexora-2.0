@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NEXORA: a local-first cybersecurity toolkit.">
+<title>NEXORA | Cyber Toolkit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div><div class="spot"></div>
+
+<aside class="side">
+  <div class="logo"><i></i><b>NEX<span>ORA</span></b></div>
+  <nav>
+    <button data-tab="home" class="active"><em>⌂</em><span>Home</span></button>
+    <button data-tab="pw"><em>🔑</em><span>Password</span></button>
+    <button data-tab="hash"><em>#</em><span>Hash</span></button>
+    <button data-tab="enc"><em>⇄</em><span>Encode</span></button>
+    <button data-tab="jwt"><em>🎫</em><span>JWT</span></button>
+    <button data-tab="log"><em>📜</em><span>Logs</span></button>
+  </nav>
+  <div class="status"><i class="dot"></i><span>LOCAL MODE</span></div>
+</aside>
+
+<div class="content">
+  <div class="topbar">
+    <code id="typed"></code><span class="caret"></span>
+  </div>
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <p class="tag">// CYBERSECURITY TOOLKIT</p>
+      <h1>NEX<span>ORA</span></h1>
+      <p class="sub">Your personal security lab. Test passwords, generate hashes, decode tokens and hunt attacks in logs. Everything runs inside your browser.</p>
+      <button class="cta" data-tab="pw">Launch first tool →</button>
+    </div>
+    <div class="stats">
+      <div><b>5</b><span>Security tools</span></div>
+      <div><b>0</b><span>Bytes uploaded</span></div>
+      <div><b>100%</b><span>Runs locally</span></div>
+    </div>
+    <h3 class="sect">Choose a tool</h3>
+    <div class="cards">
+      <button class="card" data-tab="pw"><em>🔑</em><h4>Password Lab</h4><p>Strength check and secure generator</p></button>
+      <button class="card" data-tab="hash"><em>#</em><h4>Hash Forge</h4><p>SHA-1, SHA-256, SHA-512 for text and files</p></button>
+      <button class="card" data-tab="enc"><em>⇄</em><h4>Encoder</h4><p>Base64, Hex, URL, ROT13, Caesar</p></button>
+      <button class="card" data-tab="jwt"><em>🎫</em><h4>JWT Inspector</h4><p>Decode tokens and spot weak settings</p></button>
+      <button class="card" data-tab="log"><em>📜</em><h4>Log Hunter</h4><p>Find brute-force patterns in auth logs</p></button>
+    </div>
+  </section>
+
+  <section id="pw" class="view">
+    <h2><em>🔑</em> Password Lab</h2>
+    <div class="box">
+      <h4>Strength checker</h4>
+      <input id="pwIn" type="text" placeholder="Type a password to test" autocomplete="off">
+      <div class="meter"><div id="pwBar"></div></div>
+      <p id="pwLabel" class="big"></p>
+      <p id="pwTime" class="muted"></p>
+      <ul id="pwTips"></ul>
+    </div>
+    <div class="box">
+      <h4>Generator</h4>
+      <div class="row">
+        <label>Length <input id="genLen" type="number" min="8" max="64" value="16"></label>
+        <label><input id="genSym" type="checkbox" checked> Symbols</label>
+        <button id="genBtn">Generate</button>
+        <button id="genCopy" class="ghost">Copy</button>
+      </div>
+      <p id="genOut" class="mono"></p>
+    </div>
+  </section>
+
+  <section id="hash" class="view">
+    <h2><em>#</em> Hash Forge</h2>
+    <div class="box">
+      <textarea id="hashIn" placeholder="Enter text to hash"></textarea>
+      <div class="row">
+        <button id="hashBtn">Generate hashes</button>
+        <label class="ghost file">Hash a file<input id="hashFile" type="file" hidden></label>
+      </div>
+      <p class="muted">Same input always gives the same hash. Compare file hashes to check integrity.</p>
+      <pre id="hashOut" class="out"></pre>
+    </div>
+  </section>
+
+  <section id="enc" class="view">
+    <h2><em>⇄</em> Encoder</h2>
+    <div class="box">
+      <div class="row">
+        <select id="encType">
+          <option value="base64">Base64</option><option value="hex">Hex</option>
+          <option value="url">URL</option><option value="rot13">ROT13</option>
+          <option value="caesar">Caesar</option>
+        </select>
+        <label>Shift <input id="shift" type="number" value="3" min="1" max="25"></label>
+      </div>
+      <textarea id="encIn" placeholder="Input text"></textarea>
+      <div class="row"><button id="encBtn">Encode</button><button id="decBtn" class="ghost">Decode</button></div>
+      <pre id="encOut" class="out"></pre>
+      <p class="muted">Encoding is NOT encryption. Anyone can reverse it.</p>
+    </div>
+  </section>
+
+  <section id="jwt" class="view">
+    <h2><em>🎫</em> JWT Inspector</h2>
+    <div class="box">
+      <textarea id="jwtIn" placeholder="Paste a JWT: xxxxx.yyyyy.zzzzz"></textarea>
+      <button id="jwtBtn">Decode</button>
+      <pre id="jwtOut" class="out"></pre>
+      <p class="muted">Decoding does not verify the signature. Never paste real production tokens into random sites.</p>
+    </div>
+  </section>
+
+  <section id="log" class="view">
+    <h2><em>📜</em> Log Hunter</h2>
+    <div class="box">
+      <textarea id="logIn" placeholder="Paste auth logs, e.g. Failed password for root from 10.0.0.5 port 22"></textarea>
+      <div class="row"><button id="logBtn">Analyze</button><button id="logSample" class="ghost">Load sample</button></div>
+      <pre id="logOut" class="out"></pre>
+    </div>
+  </section>
+
+  <footer>NEXORA · Educational tool · All processing is local</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
